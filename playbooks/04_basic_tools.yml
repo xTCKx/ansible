@@ -1,0 +1,26 @@
+---
+# - hosts: app
+#   become: true
+#   tasks:
+#     - name: Install basic tools voor app group
+#       ansible.builtin.apt:
+#         name: "{{ app_basic_tools }}"
+#         state: present
+
+# - hosts: db
+#   become: true
+#   tasks:
+#     - name: Install basic tools voor db group
+#       ansible.builtin.apt:
+#         name: "{{ db_packages }}"
+#         state: present
+
+- hosts: all
+  become: true 
+  tasks:
+    - name: Create or remove users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        shell: "{{ item.shell }}"
+        state: "{{ item.state }}"
+      loop: "{{ users }}"

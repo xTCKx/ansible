@@ -1,0 +1,6 @@
+---
+app_package: chrony
+app_package_state: present
+app_service_name: chrony
+app_service_state: started
+app_service_enabled: yes

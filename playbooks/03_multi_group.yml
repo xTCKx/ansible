@@ -1,0 +1,20 @@
+- hosts: app
+  become: true
+  tasks:
+    - name: Install chrony
+      ansible.builtin.apt:
+        name: "{{ app_package }}"
+        state: "{{ app_package_state }}"
+    - name: Ensure chrony is started
+      ansible.builtin.service:
+        name: "{{ app_service_name }}"
+        state: "{{ app_service_state }}"
+        enabled: "{{ app_service_enabled }}"
+
+- hosts: db
+  become: true
+  tasks:
+    - name: Install curl
+      ansible.builtin.apt:
+        name: "{{ db_package }}"
+        state: "{{ db_package_state }}"
