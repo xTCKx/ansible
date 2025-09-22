@@ -1,19 +1,19 @@
 ---
-# - hosts: app
-#   become: true
-#   tasks:
-#     - name: Install basic tools voor app group
-#       ansible.builtin.apt:
-#         name: "{{ app_basic_tools }}"
-#         state: present
+- hosts: app
+  become: true
+  tasks:
+    - name: Install basic tools voor app group
+      ansible.builtin.apt:
+        name: "{{ app_basic_tools }}"
+        state: present
 
-# - hosts: db
-#   become: true
-#   tasks:
-#     - name: Install basic tools voor db group
-#       ansible.builtin.apt:
-#         name: "{{ db_packages }}"
-#         state: present
+- hosts: db
+  become: true
+  tasks:
+    - name: Install basic tools voor db group
+      ansible.builtin.apt:
+        name: "{{ db_packages }}"
+        state: present
 
 - hosts: all
   become: true 
@@ -24,3 +24,20 @@
         shell: "{{ item.shell }}"
         state: "{{ item.state }}"
       loop: "{{ users }}"
+
+
+- hosts: all
+  become: true
+  tasks:
+    - name: Create user-specific directories
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        mode: "{{ item.mode }}"
+        owner: "{{ item.owner }}"
+        group: "{{ item.group }}"
+      loop:
+        - { path: "/home/dante/projects", mode: "0744", owner: "dante", group: "dante" }
+        - { path: "/home/dante/private", mode: "0700", owner: "dante", group: "dante" }
+        - { path: "/home/vergil/workspace", mode: "0755", owner: "vergil", group: "vergil" }
+        - { path: "/home/vergil/shared", mode: "0754", owner: "vergil", group: "users" }
